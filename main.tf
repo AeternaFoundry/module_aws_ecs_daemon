@@ -25,5 +25,14 @@ resource "aws_ecs_daemon" "ecs_daemons" {
       drain_percent        = deployment_configuration.value.drain_percent
     }
   }
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+      update = timeouts.value.update
+    }
+  }
 }
 

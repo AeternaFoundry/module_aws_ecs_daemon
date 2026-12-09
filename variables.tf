@@ -18,6 +18,10 @@ Optional:
             - enable (optional)
         - bake_time_in_minutes (optional)
         - drain_percent (optional)
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
+        - update (optional)
 EOT
 
   type = map(object({
@@ -38,6 +42,11 @@ EOT
       bake_time_in_minutes = optional(number)
       drain_percent        = optional(number)
     })))
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+      update = optional(string)
+    }))
   }))
 }
 
